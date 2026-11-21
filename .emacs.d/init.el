@@ -553,7 +553,8 @@ language server, applies them, then renames the file on disk."
 				 ("C-Ä" . agent-shell-switch-buffer)
 				 ("C-c h" . agent-shell-new-temp-shell)
 				 :map agent-shell-mode-map
-				 ("C-c r" . agent-shell-queue-request))
+				 ("C-c r" . agent-shell-queue-request)
+				 ("C-c C-r" . agent-shell-restart))
 	:custom
 	(agent-shell-preferred-agent-config
 	 (if-let ((provider (getenv "AGENT_PROVIDER")))
