@@ -75,7 +75,6 @@
 	 'left-to-right
 	 bidi-paragraph-direction 'left-to-right)
 	(bidi-inhibit-bpa t)
-	(redisplay-skip-fontification-on-input t)
 	;; Set default dirs
 	(default-directory "~/")
 	;; Make line numbers 4 digits + space
@@ -462,7 +461,7 @@ language server, applies them, then renames the file on disk."
 	(dired-vc-rename-file t)
 	(dired-kill-when-opening-new-dired-buffer t)
 	(dired-listing-switches "-alh")
-	(dired-hide-details-hide-absolute-location t)
+	(dired-hide-details-hide-absolute-location nil)
 	(dired-create-destination-dirs t)
 	(delete-by-moving-to-trash t))
 
