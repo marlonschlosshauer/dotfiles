@@ -168,6 +168,15 @@
 		(when (file-exists-p path)
 			(load-file path))))
 
+(use-package completion-preview
+	:bind
+	( :map completion-preview-active-mode-map
+    ("M-i" . completion-preview-insert-word)
+    ("M-n" . completion-preview-next-candidate)
+    ("M-p" . completion-preview-prev-candidate)
+    ("M-<return>" . completion-preview-insert)
+    ("<tab>" . completion-preview-complete)))
+
 (use-package autorevert
 	:custom (global-auto-revert-non-file-buffers t)
 	:init (global-auto-revert-mode t))
