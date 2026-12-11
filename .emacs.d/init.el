@@ -252,7 +252,12 @@
 (use-package avy
 	:bind (("s-." . avy-goto-char)
 				 ("s-r" . avy-resume)
-				 ("s-t" . avy-goto-char-timer)))
+				 ("s-t" . avy-goto-char-timer))
+	:config
+	(define-advice avy--visible-p (:around (original position) agent-shell-folds)
+		(if (bound-and-true-p agent-shell-ui-mode)
+				(not (invisible-p position))
+			(funcall original position))))
 
 (use-package ivy
 	:hook (after-init . ivy-mode)
