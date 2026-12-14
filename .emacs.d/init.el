@@ -566,6 +566,7 @@ language server, applies them, then renames the file on disk."
 	:bind (("C-ä" . agent-shell)
 				 ("C-Ä" . agent-shell-switch-buffer)
 				 ("C-c h" . agent-shell-new-temp-shell)
+				 ("C-ö" . agent-shell-send-file-to)
 				 :map agent-shell-mode-map
 				 ("C-c r" . agent-shell-queue-request)
 				 ("C-c C-r" . agent-shell-restart))
