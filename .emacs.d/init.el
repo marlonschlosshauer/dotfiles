@@ -583,7 +583,10 @@ language server, applies them, then renames the file on disk."
 	(agent-shell-busy-submit-override-function #'agent-shell-busy-submit-queue)
 	(agent-shell-session-restore-verbosity 'full)
 	(agent-shell-anthropic-default-session-mode-id "bypassPermissions")
-	(agent-shell-openai-default-session-mode-id "agent-full-access"))
+	(agent-shell-openai-default-session-mode-id "agent-full-access")
+	:config
+	(advice-add 'agent-shell--offer-saved-sessions :override #'ignore)
+	(advice-add 'agent-shell--save-sessions :override #'ignore))
 
 (use-package eat
 	:config
