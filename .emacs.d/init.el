@@ -555,10 +555,7 @@ language server, applies them, then renames the file on disk."
 				 ("C-c r" . agent-shell-queue-request)
 				 ("C-c C-r" . agent-shell-restart))
 	:custom
-	(agent-shell-preferred-agent-config
-	 (if-let ((provider (getenv "AGENT_PROVIDER")))
-			 (intern provider)
-		 'claude-code))
+	(agent-shell-preferred-agent-config 'claude-code)
 	(agent-shell-header-style nil)
 	(agent-shell-show-welcome-message nil)
 	(agent-shell-show-busy-indicator t)
