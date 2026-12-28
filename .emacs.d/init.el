@@ -168,15 +168,6 @@
 		(when (file-exists-p path)
 			(load-file path))))
 
-(use-package completion-preview
-	:bind
-	( :map completion-preview-active-mode-map
-    ("M-i" . completion-preview-insert-word)
-    ("M-n" . completion-preview-next-candidate)
-    ("M-p" . completion-preview-prev-candidate)
-    ("M-<return>" . completion-preview-insert)
-    ("<tab>" . completion-preview-complete)))
-
 (use-package autorevert
 	:custom (global-auto-revert-non-file-buffers t)
 	:init (global-auto-revert-mode t))
@@ -621,15 +612,14 @@ language server, applies them, then renames the file on disk."
 				 ("\\.ts\\'" . jtsx-typescript-mode)
 				 ("\\.js\\'" . jtsx-typescript-mode)
 				 ("\\.cjs\\'" . jtsx-typescript-mode))
-	:hook ((jtsx-tsx-mode jtsx-jsx-mode jtsx-typescript-mode) . completion-preview-mode)
 	:bind (:map jtsx-tsx-mode-map
-							("C-i r" . jtsx-rename-jsx-element)
-							("C-i w" . jtsx-wrap-in-jsx-element)
-							("C-i o" . jtsx-jump-jsx-opening-tag)
-							("C-i c" . jtsx-jump-jsx-closing-tag)
-							("C-i u" . jtsx-unwrap-jsx)
-							("C-i d n" . jtsx-delete-jsx-node)
-							("C-i d a" . jtsx-delete-jsx-attribute))
+							("C-c j r" . jtsx-rename-jsx-element)
+							("C-c j w" . jtsx-wrap-in-jsx-element)
+							("C-c j o" . jtsx-jump-jsx-opening-tag)
+							("C-c j c" . jtsx-jump-jsx-closing-tag)
+							("C-c j u" . jtsx-unwrap-jsx)
+							("C-c j d n" . jtsx-delete-jsx-node)
+							("C-c j d a" . jtsx-delete-jsx-attribute))
 	:custom
 	(js-indent-level 2)
 	(typescript-indent-level 2)
