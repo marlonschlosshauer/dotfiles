@@ -1,6 +1,6 @@
 [user]
         name = Marlon Schlosshauer
-        email = Marlonschlosshauer@gmail.com
+        email = marlon@gedankenessen.de
 [include]
         path = ~/.gitconfig.local
 
