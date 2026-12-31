@@ -1,6 +1,0 @@
-alias tick="ping www.google.de"
-alias tock="ping 8.8.8.8"
-alias reload=". ~/.zshrc"
-alias ..="cd .."
-alias secret="node -e \"console.log(require('crypto').randomBytes(32).toString('base64url'))\""
-alias e="emacs"

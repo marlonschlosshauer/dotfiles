@@ -1,11 +1,8 @@
 *
 !*.emacs.d
 !.emacs
-!.bash_profile
-!.bashrc
 !.npmrc
 !.gitignore
-!.profiles
 !.vimrc
 !.zprofile
 !.zshrc
