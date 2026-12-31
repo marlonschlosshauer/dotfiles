@@ -316,16 +316,23 @@
 	:hook (after-init . electric-pair-mode))
 
 (use-package prettier-js
-		:hook ((tsx-ts-mode
-					typescript-ts-mode
-					js-ts-mode
-					web-mode
-					scss-mode
-					js-json-mode
-					markdown-mode
-					jtsx-jsx-mode
-					jtsx-tsx-mode)
-				 . prettier-js-mode))
+	:preface
+	(defun prettier-js-use-oxfmt ()
+		"Format with oxfmt instead of prettier if the project has it installed."
+		(when-let* ((bin "node_modules/.bin/oxfmt")
+								(root (locate-dominating-file default-directory bin)))
+			(setq-local prettier-js-command (expand-file-name bin root))))
+	:hook (((tsx-ts-mode
+					 typescript-ts-mode
+					 js-ts-mode
+					 web-mode
+					 scss-mode
+					 js-json-mode
+					 markdown-mode
+					 jtsx-jsx-mode
+					 jtsx-tsx-mode)
+					. prettier-js-mode)
+				 (prettier-js-mode . prettier-js-use-oxfmt)))
 
 (use-package emmet-mode
 	:hook ((jtsx-jsx-mode
