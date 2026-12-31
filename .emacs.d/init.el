@@ -45,16 +45,6 @@
         (backward-char direction))))
 	:custom
 	(initial-major-mode 'fundamental-mode)
-	;; Fix emacs looking for incorrect melpa certifications
-	(gnutls-algorithm-priority "NORMAL:-VERS-TLS1.3")
-	;; Turn on upgrades
-	(package-install-upgrade-built-in t)
-	;; Always install stuff
-	(use-package-always-ensure t)
-	;; Block when native compiling
-	(native-comp-jit-compilation nil)
-	;; Set custom file
-	(custom-file (concat user-emacs-directory "/custom.el"))
 	;; Performance
 	(gc-cons-threshold (* 100 1024 1024))
 	(read-process-output-max (* 4 1024 1024))
@@ -66,45 +56,18 @@
 	(default-directory "~/")
 	;; Make line numbers 4 digits + space
 	(linum-format "%4d	")
-	;; Make focus help window on appear
-	(help-window-select t)
-	;; Proportionally resize window
-	(window-combination-resize t)
 	;; Remove splash screen
 	(inhibit-splash-screen t)
 	;; Turn off title bar icon
 	(ns-use-proxy-icon nil)
 	;; Remove title
 	( frame-title-format nil)
-	;; Stop frames from opening in other windows!
-	(display-buffer-base-action
-	 '((display-buffer-reuse-window
-			display-buffer-reuse-mode-window
-			display-buffer-same-window
-			display-buffer-in-previous-window)))
 	;; Make confirmations less annoying
 	(use-dialog-box nil)
-	;; Preserve clipboard
-	(save-interprogram-paste-before-kill t)
-	;; No Duplicates in the Kill Ring
-	(kill-do-not-save-duplicates t)
 	;; Preserve position on scrolling
 	(scroll-preserve-screen-position t)
-	;; Repeat pop
-	(set-mark-command-repeat-pop t)
-	;; Make backspace erase tab
-	(backward-delete-char-untabify-method 'hungry)
-	;; Setup indentation
-	(indent-tabs-mode t)
-	(tab-width 2)
-	;; Stop process spamming mini buffer
-	(comint-process-echoes t)
 	;; Turn off error sound
 	(ring-bell-function 'ignore)
-	;; Turn off creation of "~" temp files
-	(make-backup-files nil)
-	(auto-save-default nil)
-	(create-lockfiles nil)
 	;; German keyboard binding, by making emasc ignore right-alt key
 	(ns-right-alternate-modifier nil)
 	;; Remove scratch message
@@ -112,38 +75,143 @@
 	;; Remove delete-pair delay
 	(delete-pair-blink-delay 0)
 	:init
-	(add-to-list 'package-archives
-							 '("melpa" . "https://melpa.org/packages/") t)
 	;; Make macOS bar same color as theme
 	(add-to-list 'default-frame-alist '(ns-transparent-titlebar . t))
 	:config
-	;; Capital letters are word seperators
-	(global-subword-mode t)
-	;; Change font color for keywords
-	(global-font-lock-mode t)
-	;; Enable line wrapping
-	(global-visual-line-mode)
 	;; Highlight current line
 	;; (global-hl-line-mode)
 	;; Turn on line numbers
 	;; (global-display-line-numbers-mode)
 	;; Set font size 14pt
 	(set-face-attribute 'default nil :height 180)
-	;; Remove ugly menu bar
-	(menu-bar-mode -1)
-	;; Remove ugly top bar
-	(tool-bar-mode -1)
-	;; Remove ugly scroll bar
-	(scroll-bar-mode -1)
-	;; Turn auto reload of buffer (on file change) on
-	(global-auto-revert-mode t)
-	;; Make highlighted text be replaced if something is typed
-	(delete-selection-mode 1)
 	(setenv "LANG" "en_US.UTF-8")
 	;; Enable functions
 	(put 'upcase-region 'disabled nil)
 	(put 'downcase-region 'disabled nil)
-	(put 'narrow-to-region 'disabled nil)
+	(put 'narrow-to-region 'disabled nil))
+
+(use-package comp-run
+	:defer t
+	:custom
+	;; Block when native compiling
+	(native-comp-jit-compilation nil))
+
+(use-package use-package
+	:ensure nil
+	:custom
+	;; Always install stuff
+	(use-package-always-ensure t))
+
+(use-package package
+	:ensure nil
+	:custom
+	;; Turn on upgrades
+	(package-install-upgrade-built-in t)
+	:config
+	(add-to-list 'package-archives
+							 '("melpa" . "https://melpa.org/packages/") t))
+
+(use-package gnutls
+	:ensure nil
+	:defer t
+	:custom
+	;; Fix emacs looking for incorrect melpa certifications
+	(gnutls-algorithm-priority "NORMAL:-VERS-TLS1.3"))
+
+(use-package simple
+	:ensure nil
+	:custom
+	;; Preserve clipboard
+	(save-interprogram-paste-before-kill t)
+	;; No Duplicates in the Kill Ring
+	(kill-do-not-save-duplicates t)
+	;; Repeat pop
+	(set-mark-command-repeat-pop t)
+	;; Make backspace erase tab
+	(backward-delete-char-untabify-method 'hungry)
+	;; Setup indentation
+	(indent-tabs-mode t)
+	(tab-width 2)
+	:config
+	;; Enable line wrapping
+	(global-visual-line-mode))
+
+(use-package files
+	:ensure nil
+	:custom
+	;; Turn off creation of "~" temp files
+	(make-backup-files nil)
+	(auto-save-default nil)
+	(create-lockfiles nil))
+
+(use-package window
+	:ensure nil
+	:custom
+	;; Proportionally resize window
+	(window-combination-resize t)
+	;; Stop frames from opening in other windows!
+	(display-buffer-base-action
+	 '((display-buffer-reuse-window
+			display-buffer-reuse-mode-window
+			display-buffer-same-window
+			display-buffer-in-previous-window))))
+
+(use-package help
+	:ensure nil
+	:custom
+	;; Make focus help window on appear
+	(help-window-select t))
+
+(use-package comint
+	:ensure nil
+	:defer t
+	:custom
+	;; Stop process spamming mini buffer
+	(comint-process-echoes t))
+
+(use-package subword
+	:ensure nil
+	:config
+	;; Capital letters are word seperators
+	(global-subword-mode t))
+
+(use-package font-core
+	:ensure nil
+	:config
+	;; Change font color for keywords
+	(global-font-lock-mode t))
+
+(use-package delsel
+	:ensure nil
+	:config
+	;; Make highlighted text be replaced if something is typed
+	(delete-selection-mode 1))
+
+(use-package menu-bar
+	:ensure nil
+	:config
+	;; Remove ugly menu bar
+	(menu-bar-mode -1))
+
+(use-package tool-bar
+	:ensure nil
+	:config
+	;; Remove ugly top bar
+	(tool-bar-mode -1))
+
+(use-package scroll-bar
+	:ensure nil
+	:config
+	;; Remove ugly scroll bar
+	(scroll-bar-mode -1))
+
+(use-package cus-edit
+	:ensure nil
+	:defer t
+	:custom
+	;; Set custom file
+	(custom-file (concat user-emacs-directory "/custom.el"))
+	:init
 	;; Create custom file if not there
 	(if (not (file-exists-p custom-file))
 			(write-region "" nil custom-file))
@@ -157,6 +225,7 @@
 
 (use-package autorevert
 	:custom (global-auto-revert-non-file-buffers t)
+	;; Turn auto reload of buffer (on file change) on
 	:init (global-auto-revert-mode t))
 
 (use-package savehist
