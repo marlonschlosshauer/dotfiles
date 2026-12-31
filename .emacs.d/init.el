@@ -6,7 +6,6 @@
 	 global-map
 	 (("M-l" . mark-word)
 		("M-s" . mark-whole-symbol)
-		("s-1" . pair-program-mode)
 		("C-M-z" . delete-pair)
 		("M-z" . goto-char-forward)
 		("M-Z" . zap-to-char)
@@ -44,18 +43,6 @@
       (unwind-protect
           (search-forward (char-to-string char) nil nil direction)
         (backward-char direction))))
-	(define-minor-mode pair-program-mode
-		"Make it easier for coworkers to understand what is going on."
-		:global t
-		(if pair-program-mode
-				(progn
-					(setq dimmer-fraction 0.4)
-					(dimmer-mode 1)
-					(global-display-line-numbers-mode 1)
-					(global-hl-line-mode 1))
-			(dimmer-mode -1)
-			(global-display-line-numbers-mode -1)
-			(global-hl-line-mode -1)))
 	:custom
 	(initial-major-mode 'fundamental-mode)
 	;; Fix emacs looking for incorrect melpa certifications

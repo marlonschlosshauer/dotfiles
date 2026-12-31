@@ -1,13 +1,11 @@
 [user]
         name = Marlon Schlosshauer
         email = Marlonschlosshauer@gmail.com
-[includeIf "gitdir:/Users/msc/**/.git"]
-        path = ~/.gitconfig.work
-[includeIf "gitdir:/Users/marlon/**/.git"]
-        path = ~/.gitconfig.personal
+[include]
+        path = ~/.gitconfig.local
 
 [core]
-        excludesfile = /Users/msc/global.gitignore
+        excludesfile = ~/global.gitignore
 [init]
         defaultBranch = main
 [filter "lfs"]
