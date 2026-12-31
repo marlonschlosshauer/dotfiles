@@ -358,6 +358,10 @@
 							("C-S-j" . emmet-expand-line-self-closing)))
 
 
+(use-package add-node-modules-path
+	:custom (add-node-modules-path-command '("echo \"$(npm root)/.bin\""))
+	:hook ((typescript-ts-mode tsx-ts-mode js-ts-mode) . add-node-modules-path))
+
 (use-package editorconfig
 	:hook (after-init . editorconfig-mode))
 
@@ -444,11 +448,23 @@ language server, applies them, then renames the file on disk."
 			(lsp-notify "workspace/didRenameFiles" params)
 			(when (and (not (string= old-dir new-dir))
 								 (directory-empty-p old-dir))
-				(delete-directory old-dir)))))
+				(delete-directory old-dir))))
+	:config
+	(defvar lsp--oxlint-chained nil)
+	(add-hook 'lsp-after-open-hook
+						(lambda ()
+							(when (and (not lsp--oxlint-chained)
+												 (flycheck-valid-checker-p 'lsp))
+								(flycheck-add-next-checker 'lsp 'javascript-oxlint)
+								(setq lsp--oxlint-chained t)))))
 
 (use-package flycheck
 	:hook (after-init . global-flycheck-mode)
-	:custom (flycheck-idle-change-delay 0.1))
+	:custom (flycheck-idle-change-delay 0.1)
+	:config
+	(flycheck-add-mode 'javascript-oxlint 'jtsx-tsx-mode)
+	(flycheck-add-mode 'javascript-oxlint 'jtsx-jsx-mode)
+	(flycheck-add-mode 'javascript-oxlint 'jtsx-typescript-mode))
 
 (use-package dired
 	:ensure nil
