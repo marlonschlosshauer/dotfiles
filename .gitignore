@@ -19,3 +19,8 @@
 !.emacs.d/packages/**
 .emacs.d/snippets/*/.yas-compiled-snippets.el
 !.emacs.d/functions.el
+!.claude/
+!.claude/CLAUDE.md
+!.claude/skills/
+!.claude/skills/emacs/
+!.claude/skills/emacs/**
