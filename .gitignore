@@ -10,6 +10,7 @@
 !.gitconfig
 !README.org
 !.ideavimrc
+!.emacs.d/init.el
 !.emacs.d/snippets/
 !.emacs.d/snippets/**
 !.emacs.d/packages/
@@ -21,3 +22,5 @@
 !.claude/skills/
 !.claude/skills/emacs/
 !.claude/skills/emacs/**
+!.codex/
+!.codex/AGENTS.md
